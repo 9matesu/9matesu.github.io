@@ -154,6 +154,7 @@ html, body, body * { cursor: url('cursor.cur'), default; }
   white-space: nowrap;
 }
 .tab-about { grid-area: 1 / 11 / 2 / 13; }
+.tab-rfc { grid-area: 4 / 11 / 5 / 13; }
 .tab-contact { grid-area: 7 / 11 / 9 / 13; align-self: end; }
 .tab:hover, .tab:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -369,6 +370,7 @@ html, body, body * { cursor: url('cursor.cur'), default; }
   .name-photo { width: 0; }
   .name.is-expanded .name-photo { width: 96px; }
   .tab-about { grid-area: 1 / 9 / 2 / 13; }
+  .tab-rfc { grid-area: 2 / 9 / 3 / 13; }
   .tab-contact { grid-area: 8 / 9 / 9 / 13; }
   .hatch-left { grid-area: 3 / 1 / 7 / 3; }
   .hatch-bottom-left { grid-area: 7 / 3 / 9 / 7; }

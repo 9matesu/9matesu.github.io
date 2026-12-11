@@ -1,0 +1,187 @@
+/* rfceveryday embutido no portfólio: uma página que desliza por cima, como virar uma folha. */
+.rfc-page {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4.5rem 2rem 8rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #111111;
+  font-family: "Lucida Console", "Courier New", Courier, monospace;
+  -webkit-font-smoothing: antialiased;
+  box-shadow: -30px 0 80px rgba(0, 0, 0, 0.35);
+  transform: translateX(101%);
+  visibility: hidden;
+  transition: transform 0.85s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s 0.85s;
+}
+.rfc-page.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.85s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s 0s;
+}
+.rfc-page *,
+.rfc-page *::before,
+.rfc-page *::after { box-sizing: border-box; }
+.rfc-page a { color: inherit; }
+
+.poster { transition: transform 0.85s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.85s; }
+body.rfc-open .poster {
+  transform: perspective(1600px) rotateY(7deg) translateX(-5%) scale(0.96);
+  transform-origin: right center;
+  opacity: 0.55;
+}
+
+/* cabeçalho */
+.rfc-page .top-container {
+  width: 100%;
+  max-width: 72ch;
+  margin-bottom: 5rem;
+}
+.rfc-page header#top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  color: #444444;
+}
+.rfc-page header#top-bar span#brand { color: #111111; }
+.rfc-page .rfc-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+.rfc-page .rfc-back {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rfc-page .rfc-back:hover { opacity: 0.6; }
+
+/* cartão de destaque */
+.rfc-page section#hero-card {
+  border: 1px solid #111111;
+  border-radius: 8px;
+  padding: 2.5rem 2.75rem;
+  background-color: #ffffff;
+}
+.rfc-page a#rfc-link {
+  display: inline-block;
+  margin-bottom: 2.25rem;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1.9;
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rfc-page a#rfc-link:hover { opacity: 0.6; }
+.rfc-page ul#rfc-points {
+  margin: 0;
+  padding-left: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.95;
+}
+.rfc-page ul#rfc-points li { margin-bottom: 1.5rem; }
+.rfc-page ul#rfc-points li:last-child { margin-bottom: 0; }
+
+/* duas colunas: navegação à esquerda e texto verbatim de 72ch à direita */
+.rfc-page .rfc-columns {
+  display: grid;
+  grid-template-columns: 24ch minmax(0, 72ch);
+  align-items: start;
+  gap: 3.5rem;
+  width: 100%;
+  max-width: 102ch;
+}
+.rfc-page aside#rfc-sidebar {
+  position: sticky;
+  top: 4.5rem;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  border-right: 1px solid #e5e5e5;
+  padding-right: 1.25rem;
+}
+.rfc-page aside#rfc-sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rfc-page aside#rfc-sidebar li {
+  margin-bottom: 0.75rem;
+  line-height: 1.45;
+}
+.rfc-page aside#rfc-sidebar a {
+  display: block;
+  font-size: 0.75rem;
+  color: #666666;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.rfc-page aside#rfc-sidebar a:hover,
+.rfc-page aside#rfc-sidebar a.active {
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rfc-page aside#rfc-sidebar a.toc-sub {
+  padding-left: 0.85rem;
+  font-size: 0.72rem;
+}
+
+/* texto verbatim em 72 colunas */
+.rfc-page div#rfc-text {
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #111111;
+}
+.rfc-page .rfc-section-anchor { scroll-margin-top: 2.5rem; }
+
+@media (max-width: 960px) {
+  .rfc-page .rfc-columns {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 72ch;
+    gap: 2rem;
+  }
+  .rfc-page aside#rfc-sidebar {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 1.25rem 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .rfc-page { padding: 2.5rem 1.25rem 5rem; }
+  .rfc-page .top-container { margin-bottom: 3.5rem; }
+  .rfc-page header#top-bar {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .rfc-page section#hero-card { padding: 1.75rem 1.5rem; }
+  .rfc-page ul#rfc-points { line-height: 1.85; }
+  .rfc-page div#rfc-text {
+    font-size: 0.8rem;
+    line-height: 1.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rfc-page, .poster, body.rfc-open .poster { transition: none; }
+}

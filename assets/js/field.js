@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  var tabs = [].slice.call(document.querySelectorAll('.tab:not([data-rfc-open])'));
   var panels = [].slice.call(document.querySelectorAll('.statement'));
   var popup = document.getElementById('popup');
   var popupBody = popup ? popup.querySelector('.popup-body') : null;
