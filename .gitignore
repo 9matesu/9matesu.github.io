@@ -9,3 +9,7 @@ server/store.sqlite3
 index_fsb.html
 index_original_backup.html
 index_tree.html
+
+# gerado a cada deploy
+assets/data/rfc-catalogo.json
+__pycache__/

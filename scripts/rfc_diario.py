@@ -10,6 +10,7 @@ BASE = "https://www.rfc-editor.org"
 DATA = Path(__file__).resolve().parent.parent / "assets" / "data"
 TODAY_FILE = DATA / "rfc-hoje.json"
 HISTORY_FILE = DATA / "rfc-historico.json"   # {"AAAA-MM-DD": numero}
+CATALOG_FILE = DATA / "rfc-catalogo.json"    # usado pelo botão "Another RFC"; não é versionado
 
 
 def get(url):
@@ -38,6 +39,13 @@ def catalog(xml_bytes):
         out[int(match.group())] = {"title": fields["title"].text,
                                    "summary": [p for p in paragraphs if p]}
     return out
+
+
+def write_catalog(rfcs):
+    DATA.mkdir(parents=True, exist_ok=True)
+    CATALOG_FILE.write_text(json.dumps(
+        {n: [i["title"], " ".join(i["summary"])[:900]] for n, i in rfcs.items()},
+        ensure_ascii=False, separators=(",", ":")))
 
 
 def choose(rfcs, used, day):
@@ -72,7 +80,7 @@ def excerpt(text, limit=600):
         p = " ".join(block.split())
         letters = sum(c.isalpha() or c == " " for c in p)
         # descarta cabeçalhos, sumário, rodapés e diagramas
-        if len(p) < 120 or "...." in p or letters / len(p) < 0.8:
+        if p.startswith("[") or len(p) < 120 or "...." in p or letters / len(p) < 0.8:
             continue
         if len(p) > limit - size:
             p = p[:limit - size].rsplit(" ", 1)[0] + "…"
@@ -92,10 +100,6 @@ def pick(numbers, used, day):
 def main():
     day = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
     history = json.loads(HISTORY_FILE.read_text()) if HISTORY_FILE.exists() else {}
-    if day in history and TODAY_FILE.exists():
-        print(f"{day}: já gerado (RFC {history[day]})")
-        return
-
     try:
         rfcs = catalog(get(f"{BASE}/rfc-index.xml"))
     except (OSError, ET.ParseError) as error:
@@ -104,6 +108,11 @@ def main():
     print(f"índice: {len(rfcs)} RFCs")
     if len(rfcs) < 8000 and "--test" not in sys.argv:
         rfcs = {}  # índice incompleto: usa o plano B
+    if rfcs:
+        write_catalog(rfcs)  # recriado a cada deploy
+    if day in history and TODAY_FILE.exists():
+        print(f"{day}: já gerado (RFC {history[day]})")
+        return
     number, item, summary = choose(rfcs, set(history.values()), day)
 
     DATA.mkdir(parents=True, exist_ok=True)

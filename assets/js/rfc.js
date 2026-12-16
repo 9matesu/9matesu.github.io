@@ -31,6 +31,10 @@
 
   const textCache = new Map();
   let activeTocLinks = [];
+  let todayRfc = null;
+  let catalog = null;
+  let currentNumber = null;
+  const narrow = window.matchMedia("(max-width: 960px)");
 
   function formatDate(isoDate) {
     return new Date(isoDate + "T12:00:00").toLocaleDateString("en-US", {
@@ -49,10 +53,39 @@
       .replace(/"/g, "&quot;");
   }
 
+  // Remove a paginação do formato antigo (rodapé, form feed, cabeçalho) e linhas em branco repetidas.
+  function compact(text) {
+    return text
+      .replace(/\r/g, "")
+      .replace(/\n[^\n]*\[Page [0-9ivx]+\][ \t]*\n\f?(?:RFC[ -]?\d+[^\n]*\n)?/gi, "\n")
+      .replace(/\f/g, "")
+      .replace(/\n([ \t]*\n){2,}/g, "\n\n")
+      .trim();
+  }
+
+  // Resumo para RFCs sem abstract no índice.
+  function excerpt(text) {
+    const block = compact(text).split(/\n\s*\n/)
+      .map(p => p.replace(/\s+/g, " ").trim())
+      .find(p => p.length > 120 && p[0] !== "[" && !p.includes("...."));
+    if (!block) return [];
+    return [block.length > 500 ? block.slice(0, 500).replace(/\s+\S*$/, "") + "…" : block];
+  }
+
+  function setPoints(points) {
+    const pointsEl = document.getElementById("rfc-points");
+    pointsEl.innerHTML = "";
+    points.filter(p => p[0] !== "[").forEach(point => {
+      const li = document.createElement("li");
+      li.textContent = point;
+      pointsEl.appendChild(li);
+    });
+  }
+
   function parseAndRenderRfcText(rawText) {
     const textEl = document.getElementById("rfc-text");
     const tocListEl = document.getElementById("toc-list");
-    const lines = rawText.split(/\r?\n/);
+    const lines = compact(rawText).split("\n");
 
     const sections = [];
     const htmlLines = [];
@@ -93,25 +126,25 @@
 
     tocListEl.innerHTML = "";
     activeTocLinks = [];
-
-    if (sections.length === 0) {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = "#rfc-text";
-      a.textContent = "Full Text";
-      li.appendChild(a);
-      tocListEl.appendChild(li);
-      return;
-    }
+    document.querySelector(".rfc-columns").classList.toggle("no-toc", !sections.length);
+    document.getElementById("toc-count").textContent = `(${sections.length})`;
 
     sections.forEach(sec => {
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = `#${sec.id}`;
-      a.textContent = sec.label;
-      if (sec.isSub) {
-        a.classList.add("toc-sub");
-      }
+      const parts = sec.label.match(/^(\d+(?:\.\d+)*)\.?\s+(.*)$/);
+      const num = document.createElement("span");
+      const title = document.createElement("span");
+      num.textContent = parts ? parts[1] : "§";
+      title.textContent = parts ? parts[2] : sec.label;
+      a.append(num, title);
+      if (sec.isSub) a.classList.add("toc-sub");
+      a.addEventListener("click", e => {
+        e.preventDefault(); // não altera a URL do portfólio
+        if (narrow.matches) document.getElementById("toc").open = false;
+        document.getElementById(sec.id).scrollIntoView();
+      });
       li.appendChild(a);
       tocListEl.appendChild(li);
       activeTocLinks.push({ id: sec.id, link: a });
@@ -138,12 +171,18 @@
       }
     }
 
+    const sidebar = document.getElementById("rfc-sidebar");
     activeTocLinks.forEach(item => {
-      if (item.id === currentId) {
-        item.link.classList.add("active");
-      } else {
-        item.link.classList.remove("active");
+      const active = item.id === currentId;
+      // mantém o item ativo visível dentro da sidebar
+      if (active && !item.link.classList.contains("active") && !narrow.matches) {
+        const box = sidebar.getBoundingClientRect();
+        const link = item.link.getBoundingClientRect();
+        if (link.top < box.top + 40 || link.bottom > box.bottom) {
+          sidebar.scrollTop += link.top - box.top - box.height / 2;
+        }
       }
+      item.link.classList.toggle("active", active);
     });
   }
 
@@ -153,7 +192,7 @@
 
     if (textCache.has(rfcNumber)) {
       parseAndRenderRfcText(textCache.get(rfcNumber));
-      return;
+      return textCache.get(rfcNumber);
     }
 
     textEl.textContent = `Loading RFC ${rfcNumber}...`;
@@ -172,38 +211,68 @@
       }
       const rawText = await response.text();
       textCache.set(rfcNumber, rawText);
+      if (rfcNumber !== currentNumber) return; // o usuário já pediu outra
       parseAndRenderRfcText(rawText);
+      return rawText;
     } catch (err) {
+      if (rfcNumber !== currentNumber) return;
+      activeTocLinks = [];
+      document.querySelector(".rfc-columns").classList.add("no-toc");
       textEl.textContent = `Unable to load inline text for RFC ${rfcNumber}. Open ${primaryUrl} directly.`;
     }
   }
 
-  function renderRfc(item) {
+  async function renderRfc(item) {
+    currentNumber = item.number;
+    const isToday = item === todayRfc;
     const url = `https://www.rfc-editor.org/rfc/rfc${item.number}.txt`;
 
-    document.getElementById("today-date").textContent = formatDate(item.date);
+    document.getElementById("today-date").textContent = isToday ? formatDate(item.date) : "random pick";
+    document.getElementById("rfc-today").hidden = isToday || !todayRfc;
 
     const linkEl = document.getElementById("rfc-link");
     linkEl.textContent = `RFC ${item.number} — ${item.title}`;
     linkEl.href = url;
+    setPoints(item.summary);
 
-    const pointsEl = document.getElementById("rfc-points");
-    pointsEl.innerHTML = "";
-    item.summary.forEach(point => {
-      const li = document.createElement("li");
-      li.textContent = point;
-      pointsEl.appendChild(li);
-    });
+    const text = await loadFullRfcText(item.number);
+    if (text && !item.summary.length) setPoints(excerpt(text));
+  }
 
-    loadFullRfcText(item.number);
+  async function fetchJson(path) {
+    const response = await fetch(path, { cache: "no-cache" });
+    if (!response.ok) throw new Error("Fetch failed");
+    return response.json();
+  }
+
+  async function showAnother() {
+    const button = document.getElementById("rfc-another");
+    const status = document.getElementById("rfc-status");
+    button.disabled = true;
+    status.textContent = catalog ? "" : "loading index…";
+    try {
+      catalog = catalog || await fetchJson("assets/data/rfc-catalogo.json");
+      const numbers = Object.keys(catalog).map(Number).filter(n => n !== currentNumber);
+      const number = numbers[Math.floor(Math.random() * numbers.length)];
+      const [title, summary] = catalog[number];
+      status.textContent = "";
+      page.scrollTop = 0;
+      renderRfc({ number, title, summary: summary ? [summary] : [] });
+    } catch (err) {
+      status.textContent = "Unable to load the RFC index. Try again later.";
+    } finally {
+      button.disabled = false;
+    }
   }
 
   async function init() {
     page.addEventListener("scroll", updateActiveTocOnScroll, { passive: true });
+    document.getElementById("rfc-another").addEventListener("click", showAnother);
+    document.getElementById("rfc-today").addEventListener("click", () => renderRfc(todayRfc));
+    document.getElementById("toc").open = !narrow.matches;
     try {
-      const response = await fetch("assets/data/rfc-hoje.json", { cache: "no-cache" });
-      if (!response.ok) throw new Error("Fetch failed");
-      renderRfc(await response.json());
+      todayRfc = await fetchJson("assets/data/rfc-hoje.json");
+      renderRfc(todayRfc);
     } catch (err) {
       document.getElementById("rfc-text").textContent = "Unable to load today's RFC.";
     }
