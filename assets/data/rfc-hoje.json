@@ -1,10 +1,9 @@
 {
   "date": "2026-12-16",
-  "number": 1925,
-  "title": "The Twelve Networking Truths",
+  "number": 483,
+  "title": "Cancellation of the resource notebook framework meeting",
   "summary": [
-    "Everything has to work first; no matter how hard you push, you cannot force data faster than the speed of light.",
-    "Adding more layers of abstraction solves every problem except having too many layers of abstraction.",
-    "Good, fast, cheap: pick any two, because you will never get all three."
+    "The purpose of this RFC is to announce a cancellation of the Resource Notebook Framework meeting that had tentatively been scheduled for March 19, 1973. (Please refer to NWG/RFC #464 (NIC #14738) for background information).",
+    "[ This RFC was put into machine readable form for entry ] [ into the online RFC archives by Alex McKenzie with ] [ support from GTE, formerly BBN Corp. 9/99 ]"
   ]
 }
