@@ -81,17 +81,25 @@
       <span id="brand">rfc everyday</span>
       <div class="rfc-meta">
         <span id="today-date"></span>
-        <button class="rfc-back" type="button">voltar</button>
+        <button class="rfc-back" type="button">back</button>
       </div>
     </header>
     <section id="hero-card">
-      <a id="rfc-link" href="#"></a>
+      <a id="rfc-link" href="#" target="_blank" rel="noopener"></a>
       <ul id="rfc-points"></ul>
+      <div class="rfc-actions">
+        <button type="button" id="rfc-another">another RFC</button>
+        <button type="button" id="rfc-today" hidden>back to today's</button>
+        <span id="rfc-status" role="status"></span>
+      </div>
     </section>
   </div>
   <div class="rfc-columns">
     <aside id="rfc-sidebar">
-      <ul id="toc-list"></ul>
+      <details id="toc">
+        <summary>contents <span id="toc-count"></span></summary>
+        <ul id="toc-list"></ul>
+      </details>
     </aside>
     <div id="rfc-text"></div>
   </div>
