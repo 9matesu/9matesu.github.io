@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-16",
+  "number": 1925,
+  "title": "The Twelve Networking Truths",
+  "summary": [
+    "Everything has to work first; no matter how hard you push, you cannot force data faster than the speed of light.",
+    "Adding more layers of abstraction solves every problem except having too many layers of abstraction.",
+    "Good, fast, cheap: pick any two, because you will never get all three."
+  ]
+}

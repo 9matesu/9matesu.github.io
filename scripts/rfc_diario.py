@@ -18,20 +18,47 @@ def get(url):
         return r.read()
 
 
+def tag(element):
+    return element.tag.rsplit("}", 1)[-1].lower()
+
+
 def catalog(xml_bytes):
-    """Todas as RFCs publicadas que têm versão em texto."""
+    """Entradas do índice oficial: {numero: {title, summary}}."""
     out = {}
-    for e in ET.fromstring(xml_bytes).findall("{*}rfc-entry"):
-        formats = {f.text for f in e.findall("{*}format/{*}file-format")}
-        if not formats & {"TEXT", "ASCII"}:
+    for e in ET.fromstring(xml_bytes).iter():
+        if tag(e) != "rfc-entry":
             continue
-        number = int(e.findtext("{*}doc-id")[3:])
-        abstract = e.find("{*}abstract")
+        fields = {tag(child): child for child in e}
+        match = re.search(r"\d+", fields["doc-id"].text or "") if "doc-id" in fields else None
+        if not match or "title" not in fields:
+            continue
+        abstract = fields.get("abstract")
         paragraphs = [] if abstract is None else [
             " ".join("".join(p.itertext()).split()) for p in abstract]
-        out[number] = {"title": e.findtext("{*}title"),
-                       "summary": [p for p in paragraphs if p]}
+        out[int(match.group())] = {"title": fields["title"].text,
+                                   "summary": [p for p in paragraphs if p]}
     return out
+
+
+def choose(rfcs, used, day):
+    """Sorteia até achar uma RFC com texto. Sem índice, usa o JSON de cada RFC."""
+    candidates = set(rfcs or range(1, 9801))
+    for _ in range(30):
+        number = pick(candidates, used, day)
+        candidates.discard(number)
+        try:
+            text = get(f"{BASE}/rfc/rfc{number}.txt").decode("utf-8", "replace")
+            item = rfcs.get(number)
+            if not item:
+                meta = json.loads(get(f"{BASE}/rfc/rfc{number}.json"))
+                abstract = " ".join((meta.get("abstract") or "").split())
+                item = {"title": meta["title"].strip(),
+                        "summary": [abstract] if abstract else []}
+        except (OSError, ValueError, KeyError) as error:
+            print(f"RFC {number} ignorada: {error}")
+            continue
+        return number, item, item["summary"] or excerpt(text)
+    sys.exit("nenhuma RFC disponível após 30 tentativas")
 
 
 def excerpt(text, limit=600):
@@ -69,14 +96,15 @@ def main():
         print(f"{day}: já gerado (RFC {history[day]})")
         return
 
-    rfcs = catalog(get(f"{BASE}/rfc-index.xml"))
+    try:
+        rfcs = catalog(get(f"{BASE}/rfc-index.xml"))
+    except (OSError, ET.ParseError) as error:
+        print(f"índice indisponível: {error}")
+        rfcs = {}
+    print(f"índice: {len(rfcs)} RFCs")
     if len(rfcs) < 8000 and "--test" not in sys.argv:
-        sys.exit(f"índice suspeito: só {len(rfcs)} RFCs")
-    number = pick(rfcs, set(history.values()), day)
-    item = rfcs[number]
-    summary = item["summary"]
-    if not summary:
-        summary = excerpt(get(f"{BASE}/rfc/rfc{number}.txt").decode("utf-8", "replace"))
+        rfcs = {}  # índice incompleto: usa o plano B
+    number, item, summary = choose(rfcs, set(history.values()), day)
 
     DATA.mkdir(parents=True, exist_ok=True)
     TODAY_FILE.write_text(json.dumps(
