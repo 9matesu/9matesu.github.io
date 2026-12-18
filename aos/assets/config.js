@@ -2,6 +2,6 @@
 window.AOS_CONFIG = {
   relayUrl: 'wss://aos-online-relay-9matesu.onrender.com/ws',
   apiBase: 'https://aos-online-relay-9matesu.onrender.com',
-  relayFallbacks: ['wss://aos-online-relay-eu-9matesu.onrender.com/ws'],
-  apiFallbacks: ['https://aos-online-relay-eu-9matesu.onrender.com']
+  relayFallbacks: ['wss://aos-online-relay-eu-9matesu.onrender.com/ws','wss://aos-online-relay-oh-9matesu.onrender.com/ws','wss://aos-online-relay-va-9matesu.onrender.com/ws','wss://aos-online-relay-sg-9matesu.onrender.com/ws'],
+  apiFallbacks: ['https://aos-online-relay-eu-9matesu.onrender.com','https://aos-online-relay-oh-9matesu.onrender.com','https://aos-online-relay-va-9matesu.onrender.com','https://aos-online-relay-sg-9matesu.onrender.com']
 };
