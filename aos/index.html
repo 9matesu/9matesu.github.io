@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ace of Spades - Play</title>
+  <meta name="description" content="Play classic Ace of Spades Beta 0.75 in your browser. Live Build and Shoot / aloha.pk server list from 2012's ace-spades.com/play, recreated 1:1 with BetterSpades WebAssembly.">
+  <meta name="theme-color" content="#1c2e16">
+  <link rel="icon" href="assets/retro/aos-download.png" type="image/png">
+  <link rel="preload" href="assets/fonts/Tiny5-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-head">
+      <a class="banner" href="./" aria-label="Ace of Spades home">
+        <img src="assets/retro/banner.png" width="946" height="178" alt="Ace of Spades">
+      </a>
+      <div class="nav-row">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#news">News</a>
+          <a href="#gallery">Gallery</a>
+          <a class="is-active" href="./" aria-current="page">Play</a>
+          <a href="#links">Links</a>
+          <a href="#forums">Forums</a>
+        </nav>
+        <div class="nav-tools">
+          <span class="relay-pill" id="relayPill" title="WebSocket relay status">
+            <span class="dot" aria-hidden="true"></span><span id="relayText">checking relay…</span>
+          </span>
+          <button class="relay-refresh" id="refreshBtn" type="button" title="Refresh the server list">↻ refresh</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="cols">
+      <main class="panel main-panel">
+        <div class="title-row">
+          <h1>Play</h1>
+          <form class="name-form" id="nameForm" autocomplete="off">
+            <label for="playerName">Name:</label>
+            <input id="playerName" name="name" type="text" maxlength="31" spellcheck="false"
+                   placeholder="SgtDigger" aria-describedby="nameMsg">
+            <span class="name-msg" id="nameMsg" role="status" aria-live="polite"></span>
+          </form>
+        </div>
+
+        <div class="cta" id="about">
+          <h2 class="cta-green"><a href="#servers">PLAY BETA 0.75 HERE!</a></h2>
+          <p class="cta-sub">Find the latest pyspades server <a class="red" href="#servers">HERE</a></p>
+          <p class="cta-tag">We were all Deuces once – Check out the <a class="red" href="https://github.com/9matesu/aos-online#readme" target="_blank" rel="noopener">AoS Newbie Guide</a></p>
+        </div>
+
+        <div class="table-wrap" id="servers">
+          <table class="server-table">
+            <colgroup>
+              <col class="c-slots">
+              <col class="c-ping">
+              <col class="c-country">
+              <col class="c-mode">
+              <col class="c-map">
+              <col class="c-name">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Slots</th>
+                <th scope="col">Ping</th>
+                <th scope="col">Country</th>
+                <th scope="col">Mode</th>
+                <th scope="col">Map</th>
+                <th scope="col">Name</th>
+              </tr>
+            </thead>
+            <tbody id="serverRows">
+              <tr><td class="table-msg" colspan="6">Loading servers…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <form class="localhost" id="quickForm" autocomplete="off">
+          <label for="quickInput">Localhost Connect:</label>
+          <input id="quickInput" type="text" spellcheck="false"
+                 placeholder="aos://2172410698:32000 or 74.91.124.129:32000"
+                 aria-label="Server address">
+          <button type="submit">Connect</button>
+          <span class="quick-msg" id="quickMsg" role="status" aria-live="polite"></span>
+        </form>
+      </main>
+
+      <aside class="side" aria-label="Sidebar">
+        <section class="side-box" id="links">
+          <h3 class="side-title">Download Now (5.5mb)</h3>
+          <div class="side-body dl-body">
+            <a href="#servers" class="dl-link" title="Play right here in your browser — no download needed">
+              <img src="assets/retro/aos-download.png" width="118" height="115" alt="Ace of Spades">
+            </a>
+          </div>
+        </section>
+
+        <section class="side-box" id="forums">
+          <h3 class="side-title">Twitter</h3>
+          <div class="side-body tw-body">
+            <a class="tw-link" href="https://twitter.com/" target="_blank" rel="noopener">Follow Me on Twitter</a>
+          </div>
+        </section>
+
+        <section class="side-box" id="news">
+          <h3 class="side-title">Recent Posts</h3>
+          <div class="side-body posts-body">
+            <ul class="posts">
+              <li><a href="#servers">Ace of Spades now playable in your browser!</a></li>
+              <li><a href="https://github.com/9matesu/aos-online" target="_blank" rel="noopener">Ace of Spades Trailer Competition!</a></li>
+            </ul>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="site-foot" id="gallery">
+      <span class="foot-left">© 2011 Ben Aksoy for <a href="https://github.com/9matesu/aos-online" target="_blank" rel="noopener">SoCa Studios</a></span>
+      <a class="foot-mid" href="./">Ace of Spades</a>
+      <span class="foot-right"><a class="dim" href="#servers">Suffusion theme by</a> <a href="#servers">Sayontan Sinha</a></span>
+    </footer>
+    <p class="foot-legal">Browser port — BetterSpades (GPLv3) · unaffiliated fan project · no download, no install</p>
+  </div>
+
+  <noscript>
+    <p class="noscript">Ace of Spades in the browser needs JavaScript and WebGL. Enable JavaScript and reload.</p>
+  </noscript>
+
+  <!-- In-page game: a server click launches the WASM client right here on /aos/ -->
+  <div class="game-overlay" id="gameOverlay" hidden>
+    <iframe id="gameFrame" class="game-frame" title="Ace of Spades in your browser"
+            allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
