@@ -1,8 +1,9 @@
 {
-  "date": "2026-12-17",
-  "number": 1468,
-  "title": "Japanese Character Encoding for Internet Messages",
+  "date": "2026-12-18",
+  "number": 410,
+  "title": "Removal of the 30-Second Delay When Hosts Come Up",
   "summary": [
-    "This document describes the encoding used in electronic mail [RFC822] and network news [RFC1036] messages in several Japanese networks. This memo provides information for the Internet community. It does not specify an Internet standard."
+    "Network Working Group John M. McQuillan Request for Comments #410 Bolt Beranek and Newman NIC #12402 10 November 1972 Categories: B-1",
+    "The IMP currently delays accepting input from a Host for 30 seconds after the Host has come up. This delay serves to allow the fact that the Host is up to propagate through the network. The fundamental problem is that a Host must not be permitted to communicate with a second Host until the second Host (actually its IMP) has been made aware that the first Host is up. Otherwise, one Host may come up and send a \"hello\" message to another Host, whose reply is…"
   ]
 }
