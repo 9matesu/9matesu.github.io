@@ -4,5 +4,5 @@ window.AOS_CONFIG = {
   apiBase: 'https://aos-online-relay-9matesu.onrender.com',
   relayFallbacks: ['wss://aos-online-relay-eu-9matesu.onrender.com/ws','wss://aos-online-relay-oh-9matesu.onrender.com/ws'],
   apiFallbacks: ['https://aos-online-relay-eu-9matesu.onrender.com','https://aos-online-relay-oh-9matesu.onrender.com'],
-  relayOverrides: {'324105624:':'wss://bea2cf70e9c2133f-189-121-71-235.serveousercontent.com/ws','152.117.81.19:':'wss://bea2cf70e9c2133f-189-121-71-235.serveousercontent.com/ws'}
+  relayOverrides: {}
 };
