@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-20",
-  "number": 1832,
-  "title": "XDR: External Data Representation Standard",
+  "date": "2026-12-21",
+  "number": 2102,
+  "title": "Multicast Support for Nimrod :  Requirements and Solution Approaches",
   "summary": [
-    "This document describes the External Data Representation Standard (XDR) protocol as it is currently deployed and accepted. [STANDARDS-TRACK]"
+    "Nimrod does not specify a particular solution for multicasting. Rather, Nimrod may use any of a number of emerging multicast techniques. We identify the requirements that Nimrod has of a solution for multicast support. This memo provides information for the Internet community. This memo does not specify an Internet standard of any kind."
   ]
 }
