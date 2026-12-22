@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-21",
-  "number": 2102,
-  "title": "Multicast Support for Nimrod :  Requirements and Solution Approaches",
+  "date": "2026-12-22",
+  "number": 7838,
+  "title": "HTTP Alternative Services",
   "summary": [
-    "Nimrod does not specify a particular solution for multicasting. Rather, Nimrod may use any of a number of emerging multicast techniques. We identify the requirements that Nimrod has of a solution for multicast support. This memo provides information for the Internet community. This memo does not specify an Internet standard of any kind."
+    "This document specifies \"Alternative Services\" for HTTP, which allow an origin's resources to be authoritatively available at a separate network location, possibly accessed with a different protocol configuration."
   ]
 }
