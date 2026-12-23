@@ -1,8 +1,9 @@
 {
-  "date": "2026-12-22",
-  "number": 7838,
-  "title": "HTTP Alternative Services",
+  "date": "2026-12-23",
+  "number": 8921,
+  "title": "Dynamic Service Negotiation: The Connectivity Provisioning Negotiation Protocol (CPNP)",
   "summary": [
-    "This document specifies \"Alternative Services\" for HTTP, which allow an origin's resources to be authoritatively available at a separate network location, possibly accessed with a different protocol configuration."
+    "This document defines the Connectivity Provisioning Negotiation Protocol (CPNP), which is designed to facilitate the dynamic negotiation of service parameters.",
+    "CPNP is a generic protocol that can be used for various negotiation purposes that include (but are not necessarily limited to) connectivity provisioning services, storage facilities, Content Delivery Networks, etc."
   ]
 }
