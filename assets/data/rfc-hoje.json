@@ -1,9 +1,8 @@
 {
-  "date": "2026-12-23",
-  "number": 8921,
-  "title": "Dynamic Service Negotiation: The Connectivity Provisioning Negotiation Protocol (CPNP)",
+  "date": "2026-12-24",
+  "number": 2794,
+  "title": "Mobile IP Network Access Identifier Extension for IPv4",
   "summary": [
-    "This document defines the Connectivity Provisioning Negotiation Protocol (CPNP), which is designed to facilitate the dynamic negotiation of service parameters.",
-    "CPNP is a generic protocol that can be used for various negotiation purposes that include (but are not necessarily limited to) connectivity provisioning services, storage facilities, Content Delivery Networks, etc."
+    "Our proposal defines a way for the mobile node to identify itself, by including the NAI along with the Mobile IP Registration Request. This memo also updates RFC 2290 which specifies the Mobile-IPv4 Configuration option for IPCP, by allowing the Mobile Node's Home Address field of this option to be zero. [STANDARDS-TRACK]"
   ]
 }
