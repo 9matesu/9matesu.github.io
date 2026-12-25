@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-24",
-  "number": 2794,
-  "title": "Mobile IP Network Access Identifier Extension for IPv4",
+  "date": "2026-12-25",
+  "number": 6989,
+  "title": "Additional Diffie-Hellman Tests for the Internet Key Exchange Protocol Version 2 (IKEv2)",
   "summary": [
-    "Our proposal defines a way for the mobile node to identify itself, by including the NAI along with the Mobile IP Registration Request. This memo also updates RFC 2290 which specifies the Mobile-IPv4 Configuration option for IPCP, by allowing the Mobile Node's Home Address field of this option to be zero. [STANDARDS-TRACK]"
+    "This document adds a small number of mandatory tests required for the secure operation of the Internet Key Exchange Protocol version 2 (IKEv2) with elliptic curve groups. No change is required to IKE implementations that use modular exponential groups, other than a few rarely used so-called Digital Signature Algorithm (DSA) groups. This document updates the IKEv2 protocol, RFC 5996."
   ]
 }
