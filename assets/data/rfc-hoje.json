@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-25",
-  "number": 6989,
-  "title": "Additional Diffie-Hellman Tests for the Internet Key Exchange Protocol Version 2 (IKEv2)",
+  "date": "2026-12-26",
+  "number": 3891,
+  "title": "The Session Initiation Protocol (SIP) \"Replaces\" Header",
   "summary": [
-    "This document adds a small number of mandatory tests required for the secure operation of the Internet Key Exchange Protocol version 2 (IKEv2) with elliptic curve groups. No change is required to IKE implementations that use modular exponential groups, other than a few rarely used so-called Digital Signature Algorithm (DSA) groups. This document updates the IKEv2 protocol, RFC 5996."
+    "This document defines a new header for use with Session Initiation Protocol (SIP) multi-party applications and call control. The Replaces header is used to logically replace an existing SIP dialog with a new SIP dialog. This primitive can be used to enable a variety of features, for example: \"Attended Transfer\" and \"Call Pickup\". Note that the definition of these example features is non-normative. [STANDARDS-TRACK]"
   ]
 }
